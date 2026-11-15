@@ -476,7 +476,7 @@ function Scene({ palette, active, reducedMotion, moduleId }) {
     if (crystalStage.current) {
       // Make Transaction Analysis the visual focus without changing the
       // homepage, other modules, or the more constrained mobile layout.
-      const analysisDesktop = active &&  ["analysis", "overview"].includes(moduleId) && viewport.width >= 13;
+      const analysisDesktop = active &&  ["analysis", "overview","monitor","transactions","investigations","network","model","reports","settings"].includes(moduleId) && viewport.width >= 13;
       const standardX = Math.min(viewport.width * 0.265, 3.35);
       const targetX = active ? standardX - (analysisDesktop ? 0.22 : 0) : 0;
       const targetScale = active
@@ -506,7 +506,7 @@ function Scene({ palette, active, reducedMotion, moduleId }) {
       </mesh>
       <Suspense fallback={null}>
         <group ref={crystalStage}>
-          {["analysis", "overview"].includes(moduleId) ? (
+          {["analysis", "overview","monitor","transactions","investigations","network","model","reports","settings"].includes(moduleId) ? (
   <ModuleCrystal
     key={moduleId}
     moduleId={moduleId}

@@ -25,7 +25,75 @@ const CRYSTALS = {
     orbitSpeeds: [0.17, -0.12, 0.09],
     hide: [],
   },
+
+
+monitor: {
+  url: "/models/amber-reactor-live-monitor.glb",
+  root: "AMBER_CRYSTAL_ROOT",
+  scale: 0.91,
+  position: [1.8, 0.05, 0],
+  crystalSpeed: 0.18,
+  orbitSpeeds: [0.22, -0.16, 0.12],
+  hide: [],
+},
+
+transactions: {
+    url: "/models/frost-quartz-transaction-explorer.glb",
+    root: "FROST_CRYSTAL_ROOT",
+    scale: 1.1,
+    position: [1.8, 0.05, -1.2],
+    crystalSpeed: 0.13,
+    orbitSpeeds: [0.15, -0.10, 0.07],
+    hide: [],
+  },
+  investigations: {
+    url: "/models/ruby-sentinel-investigation-centre.glb",
+    root: "RUBY_CRYSTAL_ROOT",
+    scale: 0.91,
+    position: [1.8, 0.05, 0],
+    crystalSpeed: 0.12,
+    orbitSpeeds: [0.17, -0.12, 0.08],
+    hide: [],
+  },
+  network: {
+    url: "/models/amethyst-nexus-network-intelligence.glb",
+    root: "AMETHYST_NEXUS_ROOT",
+    scale: 0.95,
+    position: [1.8, 0.05, 0],
+    crystalSpeed: 0.12,
+    orbitSpeeds: [0.13, -0.095, 0.065],
+    hide: [],
+  },
+  model: {
+    url: "/models/citrine-oracle-model-intelligence-lab.glb",
+    root: "CITRINE_ORACLE_ROOT",
+    scale: 1.03,
+    position: [1.8, 0.07, 0],
+    crystalSpeed: 0.15,
+    orbitSpeeds: [0.16, -0.11, 0.075],
+    hide: [],
+  },
+  reports: {
+    url: "/models/emerald-archive-reports-intelligence.glb",
+    root: "EMERALD_ARCHIVE_ROOT",
+    scale: 0.98,
+    position: [1.8, 0.05, 0],
+    crystalSpeed: 0.12,
+    orbitSpeeds: [0.14, -0.10, 0.075],
+    hide: [],
+  },
+  settings: {
+    url: "/models/opal-singularity-preferences.glb",
+    root: "OPAL_SINGULARITY_ROOT",
+    scale: 1.06,
+    position: [1.8, 0.05, 0],
+    crystalSpeed: 0.17,
+    orbitSpeeds: [0.16, -0.12, 0.09],
+    hide: [],
+  },
 };
+
+
 
 const ORBIT_NAMES = [
   "Precision_Orbit_Inner",
