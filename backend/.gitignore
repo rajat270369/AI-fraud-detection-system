@@ -31,3 +31,11 @@ build/
 
 ### VS Code ###
 .vscode/
+
+target/
+fraudx.mv.db
+fraudx.trace.db
+fraudx.lock.db
+.env
+.idea/
+.vscode/
