@@ -34,7 +34,7 @@ public class SecurityConfiguration {
         ).stream().findFirst().orElseThrow(() -> new UsernameNotFoundException("Unknown account"));
     }
 
-    @Bean CorsConfigurationSource corsSource(@Value("${fraudx.cors.origins}") String allowedOrigins) {
+    @Bean CorsConfigurationSource corsConfigurationSource(@Value("${fraudx.cors.origins}") String allowedOrigins) {
         CorsConfiguration config = new CorsConfiguration();
         config.setAllowedOrigins(Arrays.stream(allowedOrigins.split(",")).map(String::trim).toList());
         config.setAllowedMethods(Arrays.asList("GET", "POST", "PUT", "OPTIONS"));
