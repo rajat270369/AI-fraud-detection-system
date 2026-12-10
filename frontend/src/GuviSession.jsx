@@ -1,7 +1,11 @@
 import { createContext, useContext, useEffect, useRef, useState } from 'react';
 
 const Session = createContext(null);
-const BASE = (import.meta.env.VITE_FRAUD_API_URL ?? '').replace(/\/+$/, '');
+const BASE = (
+  import.meta.env.PROD
+    ? 'https://ai-fraud-detection-system-wqdj.onrender.com'
+    : ''
+).replace(/\/+$/, '');
 
 // Browser credentials are held in memory only. Never ship database credentials to Vite.
 export async function guviRequest(credentials, path, options = {}) {
