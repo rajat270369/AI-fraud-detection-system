@@ -1,3 +1,4 @@
+import GuviCommandModules from "./GuviCommandModules.jsx";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import {
   Environment,
@@ -88,13 +89,13 @@ const PALETTES = {
 const MODULES = [
   { id: "analysis", number: "01", title: "Transaction Analysis", short: "Assess a single transaction", description: "Submit transaction details and inspect the response from the fraud detection API.", icon: "⌁", category: "DETECTION" },
   { id: "overview", number: "02", title: "Threat Overview", short: "See the bigger picture", description: "A command-level view of transaction activity, risk exposure and recent alerts.", icon: "◫", category: "INTELLIGENCE" },
-  { id: "monitor", number: "03", title: "Live Monitor", short: "Watch incoming activity", description: "Explore a simulated transaction stream with live status filters and event details.", icon: "⌁", category: "MONITORING" },
-  { id: "transactions", number: "04", title: "Transaction Explorer", short: "Search and inspect records", description: "Filter, sort, select and export a rich transaction dataset.", icon: "▤", category: "DATA" },
-  { id: "investigations", number: "05", title: "Investigation Centre", short: "Review suspicious cases", description: "Work through flagged cases, record analyst notes and capture decisions.", icon: "◎", category: "RESPONSE" },
-  { id: "network", number: "06", title: "Network Intelligence", short: "Trace connected entities", description: "Explore relationships between accounts, devices, IP addresses and merchants.", icon: "⌘", category: "GRAPH ANALYTICS" },
-  { id: "model", number: "07", title: "Model Intelligence Lab", short: "Explore model performance", description: "Adjust a decision threshold and see its effect on evaluation metrics.", icon: "∿", category: "MACHINE LEARNING" },
-  { id: "reports", number: "08", title: "Reports & Intelligence", short: "Turn activity into insight", description: "Explore reporting snapshots and export a concise analytical report.", icon: "▥", category: "REPORTING" },
-  { id: "settings", number: "09", title: "Preferences", short: "Configure your workspace", description: "Personalize interface behavior, motion and notification preferences.", icon: "⚙", category: "SYSTEM" },
+  { id: "monitor", number: "03", title: "Live Monitor", short: "Watch incoming activity", description: "Monitor saved transactions with automatic refresh and recorded risk results.", icon: "⌁", category: "MONITORING" },
+  { id: "transactions", number: "04", title: "Transaction Explorer", short: "Search and inspect records", description: "Search, filter and export authenticated database records.", icon: "▤", category: "DATA" },
+  { id: "investigations", number: "05", title: "Investigation Centre", short: "Review suspicious cases", description: "Review stored alerts and submit labeled fraud feedback.", icon: "◎", category: "RESPONSE" },
+  { id: "network", number: "06", title: "Network Intelligence", short: "Trace connected entities", description: "Explore recipient activity derived from saved transaction records.", icon: "⌘", category: "GRAPH ANALYTICS" },
+  { id: "model", number: "07", title: "Model Intelligence Lab", short: "Explore model performance", description: "Inspect the k-NN baseline and retrain from labeled feedback.", icon: "∿", category: "MACHINE LEARNING" },
+  { id: "reports", number: "08", title: "Reports & Intelligence", short: "Turn activity into insight", description: "View real detection counts and export database records.", icon: "▥", category: "REPORTING" },
+  { id: "settings", number: "09", title: "Preferences", short: "Configure your workspace", description: "Configure persistent detection thresholds and local display preferences.", icon: "⚙", category: "SYSTEM" },
 ];
 
 const INITIAL_TRANSACTIONS = [
@@ -923,7 +924,7 @@ function App() {
 
       {commandCenterOpen && !selectedModule && <section className="command-panel"><div className="panel-kicker">FRAUD-X / COMMAND CENTER</div><h1>Choose your <span>operation.</span></h1><p className="panel-description">Each module opens a dedicated intelligence environment. The visual core changes colour to match the selected operation.</p><div className="module-grid">{MODULES.map((item) => <button key={item.id} className="module-card" onClick={() => selectModule(item.id)}><span className="module-icon">{item.icon}</span><span className="module-copy"><span className="module-index">MODULE {item.number} · {item.category}</span><strong>{item.title}</strong><span>{item.short}</span></span><span className="module-arrow">↗</span></button>)}</div><div className="coming-soon-note"><span className="coming-soon-line"/> SELECT A MODULE TO TRANSFORM THE VISUAL CORE</div></section>}
 
-      {selectedModule && <section className={`workspace-panel ${preferences.compactTables ? "workspace-compact" : ""} ${preferences.demoLabels ? "" : "hide-demo-labels"}`} key={selectedModule.id}><ModuleContent module={selectedModule} initialFilter={initialFilter} preferences={preferences} setPreferences={setPreferences} onNavigate={navigateTo}/></section>}
+      {selectedModule && <section className={`workspace-panel ${preferences.compactTables ? "workspace-compact" : ""} ${preferences.demoLabels ? "" : "hide-demo-labels"}`} key={selectedModule.id}><GuviCommandModules module={selectedModule} initialFilter={initialFilter} preferences={preferences} setPreferences={setPreferences} onNavigate={navigateTo}/></section>}
 
       <div className="scene-caption" aria-hidden="true"><span>FRAUD-X / VISUAL CORE</span><span>{selectedModule ? `${selectedModule.number} · ${selectedModule.category}` : "AMETHYST ENERGY STATE"}</span></div>
     </main>

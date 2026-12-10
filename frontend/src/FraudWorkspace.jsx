@@ -3,7 +3,7 @@ import './FraudWorkspace.css';
 
 // Standalone GUVI functional workspace. Embed as a separate view in the existing FRAUD-X React app.
 // HTTP Basic is used ONLY for local demo. Use HTTPS + token/session auth before public deployment.
-const API = import.meta.env.VITE_FRAUD_API_URL || 'http://localhost:8081';
+const API = import.meta.env.VITE_FRAUD_API_URL ?? '';
 const formatMoney = (value) => new Intl.NumberFormat('en-IN', {
   style: 'currency', currency: 'INR', maximumFractionDigits: 0,
 }).format(Number(value || 0));
