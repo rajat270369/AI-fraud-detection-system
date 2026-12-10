@@ -31,9 +31,26 @@ function exportCsv(rows, filename) {
 }
 function Login() {
   const { signIn, authBusy, authError } = useGuviSession();
+  // Intentionally public classroom-only USER credentials; never add an admin or database password here.
+  const DEMO_USER_PASSWORD = 'rajat270369';
   const [username,setUsername]=useState(''); const [password,setPassword]=useState('');
+  const showDemo = !username.trim() || username.trim().toLowerCase() === 'user';
+  function changeUsername(value) {
+    setUsername(value);
+    if (value.trim().toLowerCase() !== 'user' && password === DEMO_USER_PASSWORD) setPassword('');
+  }
   async function submit(e) { e.preventDefault(); const secret=password; setPassword(''); await signIn(username,secret); }
-  return <Card kicker="AUTHENTICATED ACCESS" title="Access command centre"><p className="fxg-muted">Sign in to your FRAUD-X account. Your role determines which operations are available. This educational prototype only handles fictional transactions.</p><form className="fxg-form" onSubmit={submit}><label>Username<input value={username} onChange={e=>setUsername(e.target.value)} autoComplete="username" required placeholder="user or admin"/></label><label>Password<input type="password" value={password} onChange={e=>setPassword(e.target.value)} autoComplete="current-password" required/></label>{authError&&<div role="alert" className="fxg-error">{authError}</div>}<Action type="submit" disabled={authBusy}>{authBusy?'VERIFYING…':'SIGN IN ↗'}</Action></form><p className="fxg-foot">Credentials remain in React memory and are sent only to the configured API. Use your existing demo account password.</p></Card>;
+  return <Card kicker="AUTHENTICATED ACCESS" title="Access command centre">
+    <p className="fxg-muted">Sign in to your FRAUD-X account. Your role determines which operations are available. This educational prototype only handles fictional transactions.</p>
+    <form className="fxg-form" onSubmit={submit}>
+      <label>Username<input value={username} onChange={e=>changeUsername(e.target.value)} autoComplete="username" required placeholder="user or admin"/></label>
+      <label>Password<input type="password" value={password} onChange={e=>setPassword(e.target.value)} autoComplete="current-password" required placeholder={showDemo ? DEMO_USER_PASSWORD : 'Enter your account password'}/></label>
+      {showDemo&&<div className="fxg-detail"><p className="fxg-muted">Public demo access · Username: <strong>user</strong> · Password: <strong>{DEMO_USER_PASSWORD}</strong></p><Action secondary disabled={authBusy} onClick={()=>{setUsername('user');setPassword(DEMO_USER_PASSWORD);}}>USE DEMO LOGIN</Action></div>}
+      {authError&&<div role="alert" className="fxg-error">{authError}</div>}
+      <Action type="submit" disabled={authBusy}>{authBusy?'VERIFYING…':'SIGN IN ↗'}</Action>
+    </form>
+    <p className="fxg-foot">Public demo transactions are fictional and shared. Admin access requires a separate private password.</p>
+  </Card>;
 }
 function TransactionsTable({ rows, admin=false }) {
   const [selected,setSelected]=useState(null);
